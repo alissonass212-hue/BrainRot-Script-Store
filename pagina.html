@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainRot Script Store</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f0f0f5; margin:0; padding:0; color:#333; }
+header { background:#ff4d4d; color:white; text-align:center; padding:25px 10px; }
+header h1 { margin:0; font-size:2rem; }
+.container { max-width:900px; margin:20px auto; padding:0 15px; }
+.banner { background:#ff6666; color:white; text-align:center; padding:30px; border-radius:15px; margin-bottom:30px; }
+.product { background:white; padding:20px; border-radius:15px; text-align:center; box-shadow:0 4px 8px rgba(0,0,0,0.15);}
+.product img { width:100%; max-width:350px; border-radius:10px; }
+.product h2 { margin:15px 0; font-size:1.5rem; color:#ff4d4d; }
+.price { font-size:1.3rem; font-weight:bold; margin:10px 0; }
+.btn { background:#ff4d4d; color:white; padding:12px 25px; border-radius:8px; text-decoration:none; display:inline-block; margin-top:15px; cursor:pointer; transition:background 0.3s;}
+.btn:hover { background:#e60000; }
+footer { text-align:center; background:#222; color:white; padding:15px; margin-top:40px; border-top:3px solid #ff4d4d; }
+/* Modal Pix */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; }
+.modal-content { background:white; padding:30px; border-radius:12px; text-align:center; max-width:400px; }
+.pix-key { background:#f1f1f1; padding:10px; border-radius:8px; margin:15px 0; font-weight:bold; word-break:break-all; }
+.close { margin-top:15px; display:inline-block; padding:10px 20px; background:#ff4d4d; color:white; border-radius:8px; cursor:pointer; text-decoration:none; }
+canvas { margin-top:10px; }
+#download-link { margin-top:20px; display:none; font-weight:bold; font-size:1rem; color:#ff4d4d; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>BrainRot Script Store</h1>
+<p>Adquira o script do Roube um Brainrot e jogue como nunca!</p>
+</header>
+
+<div class="container">
+<div class="banner">
+<h2>🔥 Script Exclusivo R$7 🔥</h2>
+<p>Faça o pagamento via Pix e receba o link do script automaticamente!</p>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/350x200?text=BrainRot+Script" alt="Script BrainRot">
+<h2>Script Premium Roube um Brainrot</h2>
+<p class="price">R$7,00</p>
+<button class="btn" onclick="openPix()">Comprar com Pix</button>
+<a href="loadstring(game:HttpGet('https://raw.githubusercontent.com/onliengamerop/Steal-a-brainrot/refs/heads/main/Protected_3771863424757750.lua.txt'))()" target="_blank" id="download-link">Clique aqui para baixar seu script</a>
+</div>
+</div>
+
+<!-- Modal Pix -->
+<div class="modal" id="pixModal">
+<div class="modal-content">
+<h2>Pagamento via Pix</h2>
+<p>Use a chave Pix abaixo ou escaneie o QR Code:</p>
+<div class="pix-key">alisson.ass212@gmail.com</div>
+<canvas id="qrcode"></canvas>
+<p>Após o pagamento, clique no botão abaixo para liberar seu script:</p>
+<button class="btn" onclick="showDownload()">Liberar Script</button>
+<div class="close" onclick="closePix()">Fechar</div>
+</div>
+</div>
+
+<footer>
+<p>&copy; 2025 BrainRot Script Store. Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+const qrCodeData = "00020126460014BR.GOV.BCB.PIX0124alisson.ass212@gmail.com52040000530398654047.005802BR5925Alisson de Oliveira da Si6009SAO PAULO62140510iuwRWFjyd0630475A0";
+
+function openPix() {
+document.getElementById("pixModal").style.display = "flex";
+let qrCanvas = document.getElementById("qrcode");
+QRCode.toCanvas(qrCanvas, qrCodeData, function(error){ if(error) console.error(error); });
+}
+
+function closePix() { document.getElementById("pixModal").style.display = "none"; }
+
+function showDownload() {
+document.getElementById("download-link").style.display = "inline-block";
+}
+</script>
+
+</body>
+</html>
